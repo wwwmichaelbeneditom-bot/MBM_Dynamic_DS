@@ -1,0 +1,11 @@
+
+build/
+builds/
+*.user
+.vscode/
+out/
+*.exe
+*.dll
+*.lib
+*.pdb
+JUCE/

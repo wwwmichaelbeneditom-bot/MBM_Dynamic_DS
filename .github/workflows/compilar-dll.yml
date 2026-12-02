@@ -1,0 +1,31 @@
+name: Compilar MBM_Dynamic_DS.dll para FL Studio
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows-vst:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar MBM_Dynamic_DS.dll (VST2 Zero-SDK)
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          cl /O2 /LD /std:c++17 VST2_DLL\MBMDynamicDS_VST2.cpp /Fe:MBM_Dynamic_DS.dll user32.lib gdi32.lib
+
+      - name: Compilar MBM Dynamic DS.vst3 (JUCE)
+        run: |
+          cmake -B build -G "Visual Studio 17 2022" -A x64
+          cmake --build build --config Release
+
+      - name: Publicar MBM_Dynamic_DS.dll para Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: MBM-Dynamic-DS-FL-Studio-DLL
+          path: |
+            MBM_Dynamic_DS.dll
+            build/MBMDynamicDS_artefacts/Release/VST3/

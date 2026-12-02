@@ -1,0 +1,20 @@
+MBM DYNAMIC DS — INSTALACAO NO FL STUDIO (.DLL)
+=================================================
+
+COMO COMPILAR A .DLL NO WINDOWS:
+1. Extraia o arquivo MBM-Dynamic-DS-VST-DLL-CPP.zip.
+2. Execute "COMPILAR_DLL_WINDOWS.bat" (com Visual Studio ou MinGW-w64 instalado).
+   Isso gera o arquivo: MBM_Dynamic_DS.dll
+
+SE NAO TIVER COMPILADOR INSTALADO NO PC (COMPILAR NA NUVEM GRATIS):
+1. Crie um repositorio no GitHub e envie os arquivos extraidos do ZIP.
+2. Acesse a aba "Actions" do seu repositorio no GitHub e rode o workflow
+   "Compilar MBM_Dynamic_DS.dll para FL Studio".
+3. Baixe o arquivo "MBM_Dynamic_DS.dll" pronto nos Artifacts!
+
+COMO ABRIR NO FL STUDIO:
+1. Copie "MBM_Dynamic_DS.dll" para:
+   C:\Program Files\VstPlugins\
+2. Abra o FL Studio -> Options -> Manage Plugins.
+3. Clique em "Find installed plugins".
+4. "MBM Dynamic DS" aparecera como Effect (VST2) para colocar no Mixer!
